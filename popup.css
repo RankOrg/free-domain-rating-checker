@@ -1,0 +1,276 @@
+:root {
+  --primary: #3630a6;
+  --accent: #f4af25;
+  --ink: #111118;
+  --muted: #67687a;
+  --line: #e7e8f0;
+  --panel: #ffffff;
+  --soft: #f7f5ef;
+  --success: #168b5a;
+  --warning: #d98b12;
+  --danger: #d74747;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  width: 300px;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.popup-shell {
+  padding: 10px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f1eee6 100%);
+}
+
+.rating-card {
+  padding: 12px;
+  border: 1px solid rgba(17, 17, 24, 0.08);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 16px 40px rgba(39, 35, 26, 0.12);
+}
+
+.top-row,
+.card-state,
+.powered-by {
+  display: flex;
+  align-items: center;
+}
+
+.top-row {
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.domain-name-top {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* Footer brand (powered by) */
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+}
+
+.brand-name {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  color: var(--primary);
+}
+
+.tier-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid rgba(54, 48, 166, 0.12);
+  border-radius: 999px;
+  background: #f7f5ef;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0 6px;
+  min-height: 132px;
+}
+
+.card-state.is-hidden {
+  display: none;
+}
+
+#error-state {
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  min-height: 140px;
+  padding: 10px 0 6px;
+}
+
+.error-copy p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  max-width: 180px;
+  line-height: 1.3;
+}
+
+.score-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 auto;
+}
+
+.score-ring {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.score-track,
+.score-progress {
+  fill: none;
+  stroke-width: 11;
+}
+
+.score-track {
+  stroke: #eeebe3;
+}
+
+.score-progress {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-dasharray: 314.16;
+  stroke-dashoffset: 314.16;
+  transition: stroke-dashoffset 520ms ease, stroke 180ms ease;
+}
+
+.score-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-center span {
+  color: var(--primary);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-center small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.is-loading .score-progress {
+  stroke: var(--accent);
+  stroke-dashoffset: 235;
+  animation: spin 900ms linear infinite;
+  transform-origin: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.domain-copy {
+  min-width: 0;
+}
+
+.domain-copy p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.domain-copy p.domain-name {
+  text-transform: capitalize;
+}
+
+.domain-copy h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.error-mark {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(215, 71, 71, 0.08);
+}
+
+.error-mark .score-center span {
+  color: var(--danger);
+}
+
+.powered-by {
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.compact {
+  gap: 6px;
+}
+
+.compact .brand-name {
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.compact .brand-logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}

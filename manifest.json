@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "RankOrg Free Domain Rating Checker",
+  "short_name": "RankOrg DR Checker",
+  "version": "0.1.0",
+  "description": "RankOrg Free Domain Rating Checker for instantly checking any website's Domain Rating.",
+  "author": "RankOrg",
+  "homepage_url": "https://rankorg.com/free-domain-rating-checker",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RankOrg Free Domain Rating Checker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://rankorg.com/*",
+    "https://*.rankorg.com/*"
+  ],
+  "web_accessible_resources": [],
+  "minimum_chrome_version": "110"
+}

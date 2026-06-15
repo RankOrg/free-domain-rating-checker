@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RankOrg Free Domain Rating Checker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup-shell">
+    <section class="rating-card" aria-live="polite">
+      <div class="top-row">
+        <span id="current-domain" class="domain-name-top">...</span>
+        <span id="result-tier" class="tier-pill">Checking</span>
+      </div>
+
+      <div id="loading-state" class="card-state">
+        <div class="score-wrap is-loading" aria-hidden="true">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="score-track" cx="60" cy="60" r="50"></circle>
+            <circle class="score-progress" cx="60" cy="60" r="50"></circle>
+          </svg>
+          <div class="score-center">
+            <span>--</span>
+            <small>DR</small>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-state" class="card-state is-hidden">
+        <div class="score-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="score-track" cx="60" cy="60" r="50"></circle>
+            <circle id="score-progress" class="score-progress" cx="60" cy="60" r="50"></circle>
+          </svg>
+          <div class="score-center">
+            <span id="score-value">0</span>
+            <small>DR</small>
+          </div>
+        </div>
+      </div>
+
+      <div id="error-state" class="card-state is-hidden">
+        <div class="score-wrap error-mark" aria-hidden="true">
+          <div class="score-center">
+            <span>!</span>
+            <small>DR</small>
+          </div>
+        </div>
+        <div class="error-copy">
+          <p id="error-text">Could not check this domain.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="powered-by">
+      <span>Powered by</span>
+      <a class="brand compact" href="https://rankorg.com" target="_blank" rel="noreferrer" aria-label="Powered by RankOrg">
+        <img class="brand-logo" src="icons/icon16.png" width="16" height="16" alt="" />
+        <span class="brand-name">Rank<span>Org</span></span>
+      </a>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
